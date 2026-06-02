@@ -65,13 +65,13 @@ def rester():
     points_joueur = calculer_points(session["main_joueur"])
     points_dealer = calculer_points(main_dealer)
     if points_dealer > 21:
-        message = "Le dealer dépasse 21, tu gagnes ! 🎉"
+        message = "Le dealer dépasse 21, tu gagnes "
     elif points_joueur > points_dealer:
-        message = "Tu gagnes ! 🎉"
+        message = "Tu gagnes "
     elif points_joueur == points_dealer:
-        message = "Égalité ! 🤝"
+        message = "Égalité "
     else:
-        message = "Le dealer gagne ! 💀"
+        message = "Le dealer gagne "
     return render_template("resultat.html", message=message)
 
 if __name__ == "__main__":
