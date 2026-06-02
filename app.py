@@ -30,6 +30,8 @@ def home():
 
 @app.route("/nouvelle_partie")
 def nouvelle_partie():
+    if "solde" not in session:
+        session["solde"] = 1000
     deck = nouveau_deck()
     main_joueur = [deck.pop(), deck.pop()]
     main_dealer = [deck.pop(), deck.pop()]
@@ -39,7 +41,15 @@ def nouvelle_partie():
     return render_template("jeu.html",
         main_joueur=main_joueur,
         main_dealer=main_dealer,
-        points_joueur=calculer_points(main_joueur))
+        points_joueur=calculer_points(main_joueur),
+        solde=session["solde"])
+
+
+@app.route("/mise/<int:montant>")
+def mise(montant):
+    session["mise"] = montant
+    return redirect("/nouvelle_partie")
+
 
 @app.route("/piocher")
 def piocher():

@@ -6,11 +6,14 @@
 </head>
 <body>
     <div class="terminal">
-    <h2>Dealer</h2>
-    <p>{{ main_dealer[0] }} | ???</p>
+    <span class="carte">{{ main_dealer[0] }}</span>
+    <span class="carte">???</span>
 
     <h2>Ta main</h2>
-    <p>{{ main_joueur }}</p>
+    {% for carte in main_joueur %}
+        <span class="carte">{{ carte }}</span>
+    {% endfor %}
+    
     <p>Points : {{ points_joueur }}</p>
 
     <a href="/piocher"><button>Piocher</button></a>
